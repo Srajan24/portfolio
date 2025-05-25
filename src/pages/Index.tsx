@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -191,7 +190,7 @@ const Index = () => {
               </div>
             </div>
 
-            {/* Enhanced Profile Section */}
+            {/* Enhanced Profile Section with Your Image */}
             <div className="flex justify-center lg:justify-end">
               <div className="relative group">
                 {/* Outer Glow Ring */}
@@ -199,9 +198,13 @@ const Index = () => {
                 
                 {/* Main Profile Container */}
                 <div className="relative w-96 h-96 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                  {/* Inner Profile Circle */}
-                  <div className="w-80 h-80 rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-purple-700 flex items-center justify-center text-9xl font-black shadow-2xl group-hover:shadow-purple-500/50 transition-all duration-500">
-                    <span className="text-white drop-shadow-lg">SG</span>
+                  {/* Profile Image */}
+                  <div className="w-80 h-80 rounded-full overflow-hidden shadow-2xl group-hover:shadow-purple-500/50 transition-all duration-500 border-4 border-gradient-to-br from-purple-400 to-pink-400">
+                    <img 
+                      src="https://i.postimg.cc/LsK9xPYG/portfolio-image-2.jpg" 
+                      alt="Srajan Gupta" 
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   
                   {/* Floating Elements */}
