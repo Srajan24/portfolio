@@ -1,12 +1,388 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import React, { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { 
+  Github, 
+  Linkedin, 
+  Mail, 
+  ArrowRight,
+  Code2,
+  Database,
+  Globe,
+  Brain,
+  Award,
+  Calendar,
+  MapPin,
+  ExternalLink
+} from 'lucide-react';
 
 const Index = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+    // Handle form submission here
+  };
+
+  const skills = [
+    { name: 'C++', icon: Code2 },
+    { name: 'JavaScript', icon: Code2 },
+    { name: 'Node.js', icon: Globe },
+    { name: 'Express', icon: Globe },
+    { name: 'MongoDB', icon: Database },
+    { name: 'SQL', icon: Database },
+    { name: 'Python', icon: Code2 },
+    { name: 'AI & ML', icon: Brain }
+  ];
+
+  const projects = [
+    {
+      title: 'E-commerce Platform',
+      description: 'Built an Amazon-like store with product listings, shopping cart, user authentication, and payments using Node.js, Express, and MongoDB.',
+      techStack: ['Node.js', 'Express', 'MongoDB', 'React', 'JavaScript'],
+      image: '/lovable-uploads/photo-1461749280684-dccba630e2f6'
+    },
+    {
+      title: 'Spotify Clone',
+      description: 'Developed a music streaming UI with playlist management, search, and media controls using React, Node.js, and SQL.',
+      techStack: ['React', 'Node.js', 'SQL', 'JavaScript', 'CSS'],
+      image: '/lovable-uploads/photo-1487058792275-0ad4aaf24ca7'
+    }
+  ];
+
+  const services = [
+    {
+      title: 'Web Development',
+      description: 'Full-stack web applications using MERN stack, SQL databases, and Python backends.',
+      icon: Globe
+    },
+    {
+      title: 'Algorithm & DSA Coaching',
+      description: 'Guidance for coding interviews and competitive programming.',
+      icon: Code2
+    }
+  ];
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-purple-500/20">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex justify-between items-center">
+            <div className="text-xl font-bold text-purple-400">Srajan Gupta</div>
+            <div className="hidden md:flex space-x-8">
+              <a href="#home" className="hover:text-purple-400 transition-colors">Home</a>
+              <a href="#about" className="hover:text-purple-400 transition-colors">About</a>
+              <a href="#portfolio" className="hover:text-purple-400 transition-colors">Portfolio</a>
+              <a href="#contact" className="hover:text-purple-400 transition-colors">Contact</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="pt-20 pb-16 px-6">
+        <div className="container mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+            <div className="space-y-6 animate-fade-in">
+              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
+                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Srajan Gupta</span>
+              </h1>
+              <h2 className="text-xl lg:text-2xl text-gray-300">
+                Aspiring Full-Stack Developer & AI Enthusiast
+              </h2>
+              <p className="text-lg text-gray-400 leading-relaxed">
+                I'm a 3rd-year Computer Science student at CGC Landran. I build scalable web apps and compete in hackathons, with projects ranging from an Amazon-style e-commerce platform to a Spotify clone.
+              </p>
+              <div className="flex gap-4">
+                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300">
+                  View My Work <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+                <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white">
+                  Contact Me
+                </Button>
+              </div>
+            </div>
+            <div className="flex justify-center lg:justify-end">
+              <div className="relative">
+                <div className="w-80 h-80 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center">
+                  <div className="w-72 h-72 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-8xl font-bold">
+                    SG
+                  </div>
+                </div>
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/10 to-transparent animate-pulse"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-16 px-6 bg-slate-800/50">
+        <div className="container mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+            About Me
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="space-y-6">
+              <p className="text-lg text-gray-300 leading-relaxed">
+                I'm currently entering my 7th semester, honing my data structures & algorithms skills and preparing for major tech competitions like SIH. I interned at Bharat Intern for two months and am eager to contribute to a leading tech team.
+              </p>
+              <p className="text-lg text-gray-300 leading-relaxed">
+                My passion lies in creating innovative solutions that bridge the gap between complex backend systems and intuitive user experiences. I'm particularly interested in AI applications and their potential to revolutionize web development.
+              </p>
+            </div>
+            <div className="space-y-6">
+              <h3 className="text-2xl font-semibold text-purple-400">Education Timeline</h3>
+              <div className="space-y-4">
+                <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg">
+                  <Calendar className="h-6 w-6 text-purple-400" />
+                  <div>
+                    <div className="font-semibold">2021 - Present</div>
+                    <div className="text-gray-400">B.Tech in Computer Science & Engineering</div>
+                    <div className="text-sm text-gray-500">CGC Landran (7th semester from July 2025)</div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg">
+                  <Award className="h-6 w-6 text-purple-400" />
+                  <div>
+                    <div className="font-semibold">2021</div>
+                    <div className="text-gray-400">Completed 12th Grade</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Skills Section */}
+      <section className="py-16 px-6">
+        <div className="container mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+            Skills & Services
+          </h2>
+          
+          {/* Skills Grid */}
+          <div className="mb-16">
+            <h3 className="text-2xl font-semibold text-center mb-8 text-purple-400">Technical Skills</h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {skills.map((skill) => (
+                <Card key={skill.name} className="bg-slate-800/50 border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:scale-105">
+                  <CardContent className="p-6 text-center">
+                    <skill.icon className="h-8 w-8 mx-auto mb-3 text-purple-400" />
+                    <div className="font-semibold text-white">{skill.name}</div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h3 className="text-2xl font-semibold text-center mb-8 text-purple-400">Services</h3>
+            <div className="grid md:grid-cols-2 gap-8">
+              {services.map((service) => (
+                <Card key={service.title} className="bg-slate-800/50 border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:scale-105">
+                  <CardContent className="p-8">
+                    <service.icon className="h-12 w-12 mb-4 text-purple-400" />
+                    <h4 className="text-xl font-semibold mb-3 text-white">{service.title}</h4>
+                    <p className="text-gray-400">{service.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section id="portfolio" className="py-16 px-6 bg-slate-800/50">
+        <div className="container mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+            Recent Projects
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-8">
+            {projects.map((project, index) => (
+              <Card key={project.title} className="bg-slate-700/50 border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:scale-105 overflow-hidden">
+                <div className="h-48 bg-gradient-to-br from-purple-600/20 to-pink-600/20 flex items-center justify-center">
+                  <Code2 className="h-16 w-16 text-purple-400" />
+                </div>
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold mb-3 text-white">{project.title}</h3>
+                  <p className="text-gray-400 mb-4">{project.description}</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {project.techStack.map((tech) => (
+                      <Badge key={tech} variant="secondary" className="bg-purple-500/20 text-purple-300">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                  <div className="flex gap-3">
+                    <Button size="sm" className="bg-purple-500 hover:bg-purple-600">
+                      <Github className="h-4 w-4 mr-2" />
+                      Code
+                    </Button>
+                    <Button size="sm" variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white">
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Live Demo
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section className="py-16 px-6">
+        <div className="container mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+            Experience & Achievements
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <Card className="bg-slate-800/50 border-purple-500/20">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <MapPin className="h-6 w-6 text-purple-400 mr-3" />
+                  <h3 className="text-xl font-semibold text-white">Bharat Intern</h3>
+                </div>
+                <div className="text-purple-400 mb-3">Full-Stack Web Development Intern</div>
+                <div className="text-gray-400 mb-4">2-month internship</div>
+                <ul className="text-gray-300 space-y-2">
+                  <li>• Developed responsive web applications using modern frameworks</li>
+                  <li>• Collaborated with senior developers on client projects</li>
+                  <li>• Gained hands-on experience with database design and API development</li>
+                </ul>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-slate-800/50 border-purple-500/20">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <Award className="h-6 w-6 text-purple-400 mr-3" />
+                  <h3 className="text-xl font-semibold text-white">Smart India Hackathon</h3>
+                </div>
+                <div className="text-purple-400 mb-3">Participant</div>
+                <div className="text-gray-400 mb-4">National Level Competition</div>
+                <ul className="text-gray-300 space-y-2">
+                  <li>• Competed in India's largest innovation challenge</li>
+                  <li>• Developed innovative solutions for real-world problems</li>
+                  <li>• Collaborated with cross-functional teams under time constraints</li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-16 px-6 bg-slate-800/50">
+        <div className="container mx-auto">
+          <h2 className="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
+            Get In Touch
+          </h2>
+          <div className="grid lg:grid-cols-2 gap-12">
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-semibold mb-4 text-white">Let's Connect</h3>
+                <p className="text-gray-400 mb-6">
+                  I'm always excited to discuss new opportunities, collaborate on projects, or just chat about technology and innovation.
+                </p>
+              </div>
+              
+              <div className="space-y-4">
+                <a 
+                  href="mailto:srajan2026@gmail.com" 
+                  className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors"
+                >
+                  <Mail className="h-6 w-6 text-purple-400" />
+                  <span className="text-white">srajan2026@gmail.com</span>
+                </a>
+                
+                <a 
+                  href="https://www.linkedin.com/in/srajanguptaa/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors"
+                >
+                  <Linkedin className="h-6 w-6 text-purple-400" />
+                  <span className="text-white">LinkedIn Profile</span>
+                </a>
+                
+                <a 
+                  href="https://github.com/srajan2026" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors"
+                >
+                  <Github className="h-6 w-6 text-purple-400" />
+                  <span className="text-white">GitHub Profile</span>
+                </a>
+              </div>
+            </div>
+            
+            <Card className="bg-slate-700/50 border-purple-500/20">
+              <CardContent className="p-8">
+                <h3 className="text-xl font-semibold mb-6 text-white">Send a Message</h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div>
+                    <Input
+                      placeholder="Your Name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400"
+                    />
+                  </div>
+                  <div>
+                    <Input
+                      type="email"
+                      placeholder="Your Email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400"
+                    />
+                  </div>
+                  <div>
+                    <Textarea
+                      placeholder="Your Message"
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({...formData, message: e.target.value})}
+                      className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400"
+                    />
+                  </div>
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                  >
+                    Send Message
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 border-t border-purple-500/20">
+        <div className="container mx-auto text-center">
+          <p className="text-gray-400">
+            © 2024 Srajan Gupta. All rights reserved.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
