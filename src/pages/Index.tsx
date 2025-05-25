@@ -199,12 +199,14 @@ const Index = () => {
                 {/* Main Profile Container */}
                 <div className="relative w-96 h-96 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
                   {/* Profile Image */}
-                  <div className="w-80 h-80 rounded-full overflow-hidden shadow-2xl group-hover:shadow-purple-500/50 transition-all duration-500 border-4 border-gradient-to-br from-purple-400 to-pink-400">
+                  <div className="w-80 h-80 rounded-full overflow-hidden shadow-2xl group-hover:shadow-purple-500/50 transition-all duration-500 border-4 border-gradient-to-br from-purple-400 to-pink-400 relative">
                     <img 
                       src="https://i.postimg.cc/LsK9xPYG/portfolio-image-2.jpg" 
                       alt="Srajan Gupta" 
                       className="w-full h-full object-cover"
                     />
+                    {/* Dark overlay for theme compatibility */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-slate-900/40 via-purple-900/30 to-slate-900/40 mix-blend-multiply"></div>
                   </div>
                   
                   {/* Floating Elements */}
