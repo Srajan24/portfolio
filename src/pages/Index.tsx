@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,7 +16,10 @@ import {
   Award,
   Calendar,
   MapPin,
-  ExternalLink
+  ExternalLink,
+  Download,
+  Sparkles,
+  ChevronDown
 } from 'lucide-react';
 
 const Index = () => {
@@ -89,39 +91,140 @@ const Index = () => {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section id="home" className="pt-20 pb-16 px-6">
-        <div className="container mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
-            <div className="space-y-6 animate-fade-in">
-              <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
-                Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">Srajan Gupta</span>
-              </h1>
-              <h2 className="text-xl lg:text-2xl text-gray-300">
-                Aspiring Full-Stack Developer & AI Enthusiast
-              </h2>
-              <p className="text-lg text-gray-400 leading-relaxed">
-                I'm a 3rd-year Computer Science student at CGC Landran. I build scalable web apps and compete in hackathons, with projects ranging from an Amazon-style e-commerce platform to a Spotify clone.
+      {/* Enhanced Hero Section */}
+      <section id="home" className="relative pt-20 pb-16 px-6 overflow-hidden">
+        {/* Animated Background Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl animate-pulse delay-500"></div>
+        </div>
+        
+        <div className="container mx-auto relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[85vh]">
+            <div className="space-y-8 animate-fade-in">
+              {/* Status Badge */}
+              <div className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 rounded-full px-4 py-2 text-sm">
+                <Sparkles className="h-4 w-4 text-purple-400" />
+                <span className="text-purple-300">Available for Full-time Opportunities</span>
+              </div>
+
+              {/* Main Heading with Enhanced Typography */}
+              <div className="space-y-4">
+                <h1 className="text-6xl lg:text-7xl font-black leading-tight tracking-tight">
+                  Hi, I'm{' '}
+                  <span className="relative">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 animate-pulse">
+                      Srajan
+                    </span>
+                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-400 to-pink-600 rounded-lg opacity-20 blur"></div>
+                  </span>
+                </h1>
+                <h2 className="text-2xl lg:text-3xl font-semibold text-gray-200 leading-relaxed">
+                  Aspiring Full-Stack Developer
+                  <span className="block text-xl lg:text-2xl text-purple-300 mt-2">
+                    & AI Enthusiast
+                  </span>
+                </h2>
+              </div>
+
+              {/* Enhanced Description */}
+              <p className="text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl">
+                I'm a <span className="text-purple-400 font-semibold">3rd-year Computer Science student</span> at CGC Landran. 
+                I build scalable web apps and compete in hackathons, with projects ranging from an 
+                <span className="text-pink-400 font-semibold"> Amazon-style e-commerce platform</span> to a 
+                <span className="text-blue-400 font-semibold"> Spotify clone</span>.
               </p>
-              <div className="flex gap-4">
-                <Button className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300">
-                  View My Work <ArrowRight className="ml-2 h-4 w-4" />
+
+              {/* Enhanced Stats */}
+              <div className="flex flex-wrap gap-6 py-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-400">2+</div>
+                  <div className="text-sm text-gray-400">Years Coding</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-pink-400">5+</div>
+                  <div className="text-sm text-gray-400">Projects Built</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-400">8+</div>
+                  <div className="text-sm text-gray-400">Tech Skills</div>
+                </div>
+              </div>
+
+              {/* Enhanced Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <Button className="group bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 text-lg px-8 py-3 shadow-lg shadow-purple-500/25">
+                  <span>View My Work</span>
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
-                <Button variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white">
-                  Contact Me
+                <Button variant="outline" className="group border-2 border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition-all duration-300 text-lg px-8 py-3">
+                  <Download className="mr-2 h-5 w-5 group-hover:animate-bounce" />
+                  <span>Download CV</span>
                 </Button>
               </div>
+
+              {/* Social Links */}
+              <div className="flex gap-4 pt-4">
+                <a 
+                  href="https://github.com/srajan2026" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="group p-3 bg-slate-800/50 hover:bg-purple-500/20 border border-purple-500/30 rounded-full transition-all duration-300 hover:scale-110"
+                >
+                  <Github className="h-6 w-6 text-purple-400 group-hover:text-white transition-colors" />
+                </a>
+                <a 
+                  href="https://www.linkedin.com/in/srajanguptaa/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="group p-3 bg-slate-800/50 hover:bg-blue-500/20 border border-blue-500/30 rounded-full transition-all duration-300 hover:scale-110"
+                >
+                  <Linkedin className="h-6 w-6 text-blue-400 group-hover:text-white transition-colors" />
+                </a>
+                <a 
+                  href="mailto:srajan2026@gmail.com"
+                  className="group p-3 bg-slate-800/50 hover:bg-pink-500/20 border border-pink-500/30 rounded-full transition-all duration-300 hover:scale-110"
+                >
+                  <Mail className="h-6 w-6 text-pink-400 group-hover:text-white transition-colors" />
+                </a>
+              </div>
             </div>
+
+            {/* Enhanced Profile Section */}
             <div className="flex justify-center lg:justify-end">
-              <div className="relative">
-                <div className="w-80 h-80 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center">
-                  <div className="w-72 h-72 rounded-full bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-8xl font-bold">
-                    SG
+              <div className="relative group">
+                {/* Outer Glow Ring */}
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/30 to-pink-500/30 blur-xl group-hover:blur-2xl transition-all duration-500 animate-pulse"></div>
+                
+                {/* Main Profile Container */}
+                <div className="relative w-96 h-96 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
+                  {/* Inner Profile Circle */}
+                  <div className="w-80 h-80 rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-purple-700 flex items-center justify-center text-9xl font-black shadow-2xl group-hover:shadow-purple-500/50 transition-all duration-500">
+                    <span className="text-white drop-shadow-lg">SG</span>
+                  </div>
+                  
+                  {/* Floating Elements */}
+                  <div className="absolute top-8 right-8 p-2 bg-purple-500/20 backdrop-blur-sm border border-purple-400/50 rounded-lg animate-bounce delay-300">
+                    <Code2 className="h-6 w-6 text-purple-300" />
+                  </div>
+                  <div className="absolute bottom-12 left-8 p-2 bg-pink-500/20 backdrop-blur-sm border border-pink-400/50 rounded-lg animate-bounce delay-700">
+                    <Brain className="h-6 w-6 text-pink-300" />
+                  </div>
+                  <div className="absolute top-20 left-4 p-2 bg-blue-500/20 backdrop-blur-sm border border-blue-400/50 rounded-lg animate-bounce delay-1000">
+                    <Database className="h-6 w-6 text-blue-300" />
                   </div>
                 </div>
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500/10 to-transparent animate-pulse"></div>
+                
+                {/* Rotating Ring */}
+                <div className="absolute inset-4 rounded-full border-2 border-gradient-to-r from-purple-500/0 via-purple-500/50 to-purple-500/0 animate-spin" style={{ animationDuration: '8s' }}></div>
               </div>
             </div>
+          </div>
+
+          {/* Scroll Indicator */}
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <ChevronDown className="h-8 w-8 text-purple-400" />
           </div>
         </div>
       </section>
