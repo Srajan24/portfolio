@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -131,9 +132,8 @@ const Index = () => {
               {/* Enhanced Description */}
               <p className="text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl">
                 I'm a <span className="text-purple-400 font-semibold">3rd-year Computer Science student</span> at CGC Landran. 
-                I build scalable web apps and compete in hackathons, with projects ranging from an 
-                <span className="text-pink-400 font-semibold"> Amazon-style e-commerce platform</span> to a 
-                <span className="text-blue-400 font-semibold"> Spotify clone</span>.
+                I build scalable web applications and compete in hackathons, with expertise in full-stack development and 
+                <span className="text-pink-400 font-semibold"> modern web technologies</span>.
               </p>
 
               {/* Enhanced Stats */}
