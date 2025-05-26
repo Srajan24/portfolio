@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Github, Linkedin, Mail, ArrowRight, Code2, Database, Globe, Brain, Award, Calendar, MapPin, ExternalLink, Sparkles, ChevronDown } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { useToast } from "@/hooks/use-toast";
 
 const Index = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +14,13 @@ const Index = () => {
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  // Initialize EmailJS
+  useEffect(() => {
+    emailjs.init('s4WTGD8umcX8JVkfp');
+  }, []);
 
   // Smooth scrolling function
   const scrollToSection = (sectionId: string) => {
@@ -24,10 +33,53 @@ const Index = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Handle form submission here
+    
+    if (!formData.name || !formData.email || !formData.message) {
+      toast({
+        title: "Error",
+        description: "Please fill in all fields",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      await emailjs.send(
+        'service_70v6o8p',
+        'template_qj9d9n4',
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        },
+        's4WTGD8umcX8JVkfp'
+      );
+
+      toast({
+        title: "Success!",
+        description: "Your message has been sent successfully. I'll get back to you soon!",
+      });
+
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        message: ''
+      });
+    } catch (error) {
+      console.error('EmailJS error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again or contact me directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const skills = [{
@@ -291,17 +343,37 @@ const Index = () => {
                       </Badge>)}
                   </div>
                   <div className="flex gap-3">
-                    <Button size="sm" className="bg-purple-500 hover:bg-purple-600">
+                    <Button 
+                      size="sm" 
+                      className="bg-purple-500 hover:bg-purple-600"
+                      onClick={() => window.open('https://github.com/srajan2026', '_blank')}
+                    >
                       <Github className="h-4 w-4 mr-2" />
                       Code
                     </Button>
-                    <Button size="sm" variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white">
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white"
+                      onClick={() => window.open('https://github.com/srajan2026', '_blank')}
+                    >
                       <ExternalLink className="h-4 w-4 mr-2" />
                       Live Demo
                     </Button>
                   </div>
                 </CardContent>
               </Card>)}
+          </div>
+          
+          {/* More Projects Button */}
+          <div className="text-center mt-12">
+            <Button 
+              onClick={() => window.open('https://github.com/srajan2026', '_blank')}
+              className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-lg px-8 py-3"
+            >
+              <Github className="h-5 w-5 mr-2" />
+              View More Projects
+            </Button>
           </div>
         </div>
       </section>
@@ -386,25 +458,49 @@ const Index = () => {
                 <h3 className="text-xl font-semibold mb-6 text-white">Send a Message</h3>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
-                    <Input placeholder="Your Name" value={formData.name} onChange={e => setFormData({
-                    ...formData,
-                    name: e.target.value
-                  })} className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400" />
+                    <Input 
+                      placeholder="Your Name" 
+                      value={formData.name} 
+                      onChange={e => setFormData({
+                        ...formData,
+                        name: e.target.value
+                      })} 
+                      className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400"
+                      required
+                    />
                   </div>
                   <div>
-                    <Input type="email" placeholder="Your Email" value={formData.email} onChange={e => setFormData({
-                    ...formData,
-                    email: e.target.value
-                  })} className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400" />
+                    <Input 
+                      type="email" 
+                      placeholder="Your Email" 
+                      value={formData.email} 
+                      onChange={e => setFormData({
+                        ...formData,
+                        email: e.target.value
+                      })} 
+                      className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400"
+                      required
+                    />
                   </div>
                   <div>
-                    <Textarea placeholder="Your Message" rows={4} value={formData.message} onChange={e => setFormData({
-                    ...formData,
-                    message: e.target.value
-                  })} className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400" />
+                    <Textarea 
+                      placeholder="Your Message" 
+                      rows={4} 
+                      value={formData.message} 
+                      onChange={e => setFormData({
+                        ...formData,
+                        message: e.target.value
+                      })} 
+                      className="bg-slate-600/50 border-purple-500/30 text-white placeholder:text-gray-400"
+                      required
+                    />
                   </div>
-                  <Button type="submit" className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600">
-                    Send Message
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </Button>
                 </form>
               </CardContent>
