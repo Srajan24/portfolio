@@ -101,7 +101,7 @@ const Index = () => {
     name: 'SQL',
     icon: Database
   }, {
-    name: 'Python',
+    name: 'React',
     icon: Code2
   }, {
     name: 'AI & ML',

@@ -1,73 +1,90 @@
-# Welcome to your Lovable project
 
-## Project info
+# Srajan Gupta - Portfolio Website
 
-**URL**: https://lovable.dev/projects/17617b80-fa97-4e74-8317-3e6c2bbe64c5
+## Project Overview
 
-## How can I edit this code?
+This is a modern, responsive portfolio website showcasing my skills, projects, and experience as a Full-Stack Developer and AI Enthusiast.
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- Responsive design with modern UI/UX
+- Smooth scrolling navigation
+- Interactive contact form with EmailJS integration
+- Project showcase with GitHub integration
+- Skills and experience sections
+- Dark theme with purple/pink gradient accents
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/17617b80-fa97-4e74-8317-3e6c2bbe64c5) and start prompting.
+## Technologies Used
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend**: React, TypeScript, Vite
+- **Styling**: Tailwind CSS, shadcn/ui components
+- **Contact Form**: EmailJS
+- **Icons**: Lucide React
+- **Deployment**: Static hosting
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js (v16 or higher)
+- npm or yarn
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd portfolio-website
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+2. Install dependencies:
+```bash
+npm install
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. Start the development server:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+4. Open your browser and navigate to `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Project Structure
 
-**Use GitHub Codespaces**
+```
+src/
+├── components/        # Reusable UI components
+├── pages/            # Main page components
+├── hooks/            # Custom React hooks
+├── lib/              # Utility functions
+└── main.tsx          # Application entry point
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Contact Form Configuration
 
-## What technologies are used for this project?
+The contact form uses EmailJS for sending emails. To configure:
 
-This project is built with:
+1. Create an account at [EmailJS](https://www.emailjs.com/)
+2. Set up your email service
+3. Create an email template
+4. Update the service ID, template ID, and public key in the contact form
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Building for Production
 
-## How can I deploy this project?
+```bash
+npm run build
+```
 
-Simply open [Lovable](https://lovable.dev/projects/17617b80-fa97-4e74-8317-3e6c2bbe64c5) and click on Share -> Publish.
+This will create a `dist` folder with the production build.
 
-## Can I connect a custom domain to my Lovable project?
+## Deployment
 
-Yes, you can!
+The project can be deployed to any static hosting service such as:
+- Vercel
+- Netlify
+- GitHub Pages
+- Firebase Hosting
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## License
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+© 2024 Srajan Gupta. All rights reserved.
