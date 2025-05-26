@@ -1,21 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Github, Linkedin, Mail, ArrowRight, Code2, Database, Globe, Brain, Award, Calendar, MapPin, ExternalLink, Download, Sparkles, ChevronDown } from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, Code2, Database, Globe, Brain, Award, Calendar, MapPin, ExternalLink, Sparkles, ChevronDown } from 'lucide-react';
+
 const Index = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     message: ''
   });
+
+  // Smooth scrolling function
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
     // Handle form submission here
   };
+
   const skills = [{
     name: 'C++',
     icon: Code2
@@ -41,6 +55,7 @@ const Index = () => {
     name: 'AI & ML',
     icon: Brain
   }];
+
   const projects = [{
     title: 'E-commerce Platform',
     description: 'Built an Amazon-like store with product listings, shopping cart, user authentication, and payments using Node.js, Express, and MongoDB.',
@@ -52,15 +67,7 @@ const Index = () => {
     techStack: ['React', 'Node.js', 'SQL', 'JavaScript', 'CSS'],
     image: '/lovable-uploads/photo-1487058792275-0ad4aaf24ca7'
   }];
-  const services = [{
-    title: 'Web Development',
-    description: 'Full-stack web applications using MERN stack, SQL databases, and Python backends.',
-    icon: Globe
-  }, {
-    title: 'Algorithm & DSA Coaching',
-    description: 'Guidance for coding interviews and competitive programming.',
-    icon: Code2
-  }];
+
   return <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
       {/* Navigation */}
       <nav className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-purple-500/20">
@@ -68,10 +75,10 @@ const Index = () => {
           <div className="flex justify-between items-center">
             <div className="text-xl font-bold text-purple-400">Srajan Gupta</div>
             <div className="hidden md:flex space-x-8">
-              <a href="#home" className="hover:text-purple-400 transition-colors">Home</a>
-              <a href="#about" className="hover:text-purple-400 transition-colors">About</a>
-              <a href="#portfolio" className="hover:text-purple-400 transition-colors">Portfolio</a>
-              <a href="#contact" className="hover:text-purple-400 transition-colors">Contact</a>
+              <button onClick={() => scrollToSection('home')} className="hover:text-purple-400 transition-colors cursor-pointer">Home</button>
+              <button onClick={() => scrollToSection('about')} className="hover:text-purple-400 transition-colors cursor-pointer">About</button>
+              <button onClick={() => scrollToSection('portfolio')} className="hover:text-purple-400 transition-colors cursor-pointer">Portfolio</button>
+              <button onClick={() => scrollToSection('contact')} className="hover:text-purple-400 transition-colors cursor-pointer">Contact</button>
             </div>
           </div>
         </div>
@@ -117,7 +124,7 @@ const Index = () => {
               {/* Enhanced Description */}
               <p className="text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl">
                 I'm a <span className="text-purple-400 font-semibold">3rd-year Computer Science student</span> at CGC Landran. 
-                I build scalable web applications and compete in hackathons, with expertise in full-stack development and 
+                I build scalable web applications with expertise in full-stack development and 
                 <span className="text-pink-400 font-semibold"> modern web technologies</span>.
               </p>
 
@@ -137,15 +144,11 @@ const Index = () => {
                 </div>
               </div>
 
-              {/* Enhanced Action Buttons */}
+              {/* Enhanced Action Button */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button className="group bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 text-lg px-8 py-3 shadow-lg shadow-purple-500/25">
+                <Button onClick={() => scrollToSection('portfolio')} className="group bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 text-lg px-8 py-3 shadow-lg shadow-purple-500/25">
                   <span>View My Work</span>
                   <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-                <Button variant="outline" className="group border-2 border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition-all duration-300 text-lg px-8 py-3">
-                  <Download className="mr-2 h-5 w-5 group-hover:animate-bounce" />
-                  <span>Download CV</span>
                 </Button>
               </div>
 
@@ -163,7 +166,7 @@ const Index = () => {
               </div>
             </div>
 
-            {/* Enhanced Profile Section with Your Image */}
+            {/* Enhanced Profile Section with Adjusted Image Position */}
             <div className="flex justify-center lg:justify-end">
               <div className="relative group">
                 {/* Outer Glow Ring */}
@@ -171,9 +174,14 @@ const Index = () => {
                 
                 {/* Main Profile Container */}
                 <div className="relative w-96 h-96 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-500/20 backdrop-blur-sm border border-purple-500/30 flex items-center justify-center group-hover:scale-105 transition-transform duration-500">
-                  {/* Profile Image */}
+                  {/* Profile Image - Adjusted position to show hair better */}
                   <div className="w-80 h-80 rounded-full overflow-hidden shadow-2xl group-hover:shadow-purple-500/50 transition-all duration-500 border-4 border-gradient-to-br from-purple-400 to-pink-400 relative">
-                    <img src="https://i.postimg.cc/LsK9xPYG/portfolio-image-2.jpg" alt="Srajan Gupta" className="w-full h-full object-cover" />
+                    <img 
+                      src="https://i.postimg.cc/LsK9xPYG/portfolio-image-2.jpg" 
+                      alt="Srajan Gupta" 
+                      className="w-full h-full object-cover object-top"
+                      style={{ objectPosition: '50% 20%' }}
+                    />
                     {/* Dark overlay for theme compatibility */}
                     <div className="absolute inset-0 bg-gradient-to-br from-slate-900/40 via-purple-900/30 to-slate-900/40 mix-blend-multiply"></div>
                   </div>
@@ -244,38 +252,21 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Skills Section */}
+      {/* Skills Section - Removed Services */}
       <section className="py-16 px-6">
         <div className="container mx-auto">
           <h2 className="text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">
-            Skills & Services
+            Technical Skills
           </h2>
           
           {/* Skills Grid */}
-          <div className="mb-16">
-            <h3 className="text-2xl font-semibold text-center mb-8 text-purple-400">Technical Skills</h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {skills.map(skill => <Card key={skill.name} className="bg-slate-800/50 border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:scale-105">
-                  <CardContent className="p-6 text-center">
-                    <skill.icon className="h-8 w-8 mx-auto mb-3 text-purple-400" />
-                    <div className="font-semibold text-white">{skill.name}</div>
-                  </CardContent>
-                </Card>)}
-            </div>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h3 className="text-2xl font-semibold text-center mb-8 text-purple-400">Services</h3>
-            <div className="grid md:grid-cols-2 gap-8">
-              {services.map(service => <Card key={service.title} className="bg-slate-800/50 border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:scale-105">
-                  <CardContent className="p-8">
-                    <service.icon className="h-12 w-12 mb-4 text-purple-400" />
-                    <h4 className="text-xl font-semibold mb-3 text-white">{service.title}</h4>
-                    <p className="text-gray-400">{service.description}</p>
-                  </CardContent>
-                </Card>)}
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {skills.map(skill => <Card key={skill.name} className="bg-slate-800/50 border-purple-500/20 hover:border-purple-500/50 transition-all duration-300 hover:scale-105">
+                <CardContent className="p-6 text-center">
+                  <skill.icon className="h-8 w-8 mx-auto mb-3 text-purple-400" />
+                  <div className="font-semibold text-white">{skill.name}</div>
+                </CardContent>
+              </Card>)}
           </div>
         </div>
       </section>
@@ -432,4 +423,5 @@ const Index = () => {
       </footer>
     </div>;
 };
+
 export default Index;
