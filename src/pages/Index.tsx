@@ -126,12 +126,23 @@ const Index = () => {
     title: 'E-commerce Platform',
     description: 'Built an Amazon-like store with product listings, shopping cart, user authentication, and payments using Node.js, Express, and MongoDB.',
     techStack: ['Node.js', 'Express', 'MongoDB', 'React', 'JavaScript'],
-    image: '/lovable-uploads/photo-1461749280684-dccba630e2f6'
+    image: '/lovable-uploads/photo-1461749280684-dccba630e2f6',
+    repo: 'https://github.com/srajan2026/ecommerce-platform',
+    demo: ''
   }, {
-    title: 'Spotify Clone',
-    description: 'Developed a music streaming UI with playlist management, search, and media controls using React, Node.js, and SQL.',
-    techStack: ['React', 'Node.js', 'SQL', 'JavaScript', 'CSS'],
-    image: '/lovable-uploads/photo-1487058792275-0ad4aaf24ca7'
+    title: 'CGC Study Hub',
+    description: 'Collaborative learning platform for CGC Landran students with notes, discussion forums, study groups, and event scheduling.',
+    techStack: ['React', 'Node.js', 'MongoDB', 'TypeScript'],
+    image: '/lovable-uploads/photo-study-hub',
+    repo: 'https://github.com/srajan2026/cgc-study-hub',
+    demo: 'https://cgcstudyhub.in/'
+  }, {
+    title: 'Doctors Appointment',
+    description: 'Appointment booking and management app for clinics with calendar integration, patient records, and email notifications.',
+    techStack: ['React', 'Express', 'SQL', 'Tailwind CSS'],
+    image: '/lovable-uploads/photo-doctors-appointment',
+    repo: 'https://github.com/srajan2026/doctors-appointment',
+    demo: ''
   }];
 
   // Animation variants
@@ -234,9 +245,9 @@ const Index = () => {
                   </span>
                 </h1>
                 <h2 className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-200 leading-relaxed">
-                  Aspiring Full-Stack Developer
+                  Full-Stack Developer (MERN)
                   <span className="block text-lg sm:text-xl lg:text-2xl text-purple-300 mt-2">
-                    & AI Enthusiast
+                    & AI Enthusiast — building scalable, production-ready web apps
                   </span>
                 </h2>
               </motion.div>
@@ -244,7 +255,7 @@ const Index = () => {
               {/* Enhanced Description */}
               <motion.div variants={breakCombine}>
                 <p className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed max-w-2xl">
-                  I'm a <span className="text-purple-400 font-semibold">3rd-year Computer Science student</span> at CGC Landran. 
+                  I'm a <span className="text-purple-400 font-semibold">Final year Computer Science student</span> at CGC Landran. 
                   I build scalable web applications with expertise in full-stack development and 
                   <span className="text-pink-400 font-semibold"> modern web technologies</span>.
                 </p>
@@ -352,10 +363,10 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="space-y-6">
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                I'm currently entering my 7th semester, honing my data structures & algorithms skills and preparing for major tech competitions like SIH. I interned at Bharat Intern for two months and am eager to contribute to a leading tech team.
+                I am a Computer Science student and Full Stack Developer with a strong focus on building scalable, real-world web applications. I design and develop end-to-end solutions—from well-structured backend APIs to clean, responsive user interfaces—while prioritizing performance, security, and maintainability.
               </p>
               <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-                My passion lies in creating innovative solutions that bridge the gap between complex backend systems and intuitive user experiences. I'm particularly interested in AI applications and their potential to revolutionize web development.
+                My primary technical expertise lies in the MERN stack, where I build production-ready systems using clean architecture, efficient data flow, and modern development practices. I approach development with a problem-solving mindset, focusing on solutions that scale beyond demos into real-world usage.
               </p>
             </div>
             <div className="space-y-6">
@@ -366,7 +377,7 @@ const Index = () => {
                   <div>
                     <div className="font-semibold">2022 - Present</div>
                     <div className="text-gray-400">B.Tech in Computer Science & Engineering</div>
-                    <div className="text-sm text-gray-500">CGC Landran (7th semester )</div>
+                    <div className="text-sm text-gray-500">CGC Landran (8th semester)</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4 p-4 bg-slate-700/50 rounded-lg">
@@ -447,7 +458,7 @@ const Index = () => {
                       <Button 
                         size="sm" 
                         className="bg-purple-500 hover:bg-purple-600 w-full sm:w-auto"
-                        onClick={() => window.open('https://github.com/srajan2026', '_blank')}
+                        onClick={() => window.open('https://github.com/Srajan24?tab=repositories', '_blank')}
                       >
                         <Github className="h-4 w-4 mr-2" />
                         Code
@@ -456,7 +467,7 @@ const Index = () => {
                         size="sm" 
                         variant="outline" 
                         className="border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white w-full sm:w-auto"
-                        onClick={() => window.open('https://github.com/srajan2026', '_blank')}
+                        onClick={() => project.demo ? window.open(project.demo, '_blank') : window.open(project.repo, '_blank')}
                       >
                         <ExternalLink className="h-4 w-4 mr-2" />
                         Live Demo
@@ -471,7 +482,7 @@ const Index = () => {
           {/* More Projects Button */}
           <div className="text-center mt-12">
             <Button 
-              onClick={() => window.open('https://github.com/srajan2026', '_blank')}
+              onClick={() => window.open('https://github.com/Srajan24?tab=repositories', '_blank')}
               className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-base sm:text-lg px-6 sm:px-8 py-3"
             >
               <Github className="h-5 w-5 mr-2" />
@@ -495,6 +506,38 @@ const Index = () => {
             Experience & Achievements
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Card className="bg-slate-800/50 border-purple-500/20" data-aos="fade-up">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <Globe className="h-6 w-6 text-purple-400 mr-3" />
+                  <h3 className="text-lg sm:text-xl font-semibold text-white">New Gen IT Services</h3>
+                </div>
+                <div className="text-purple-400 mb-3">Full Stack Developer Intern — Remote / Hybrid</div>
+                <div className="text-gray-400 mb-4">June 2025 – July 2025</div>
+                <ul className="text-gray-300 space-y-2 text-sm sm:text-base">
+                  <li>• Developed and optimized RESTful APIs using Node.js and Express, reducing database query latency by 20%.</li>
+                  <li>• Collaborated on migrating legacy SQL schemas to optimized MongoDB collections for improved scalability.</li>
+                  <li>• Implemented secure user authentication modules using JWT and bcrypt for client-facing applications.</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-slate-800/50 border-purple-500/20" data-aos="fade-up" >
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <Code2 className="h-6 w-6 text-purple-400 mr-3" />
+                  <h3 className="text-lg sm:text-xl font-semibold text-white">Makes 360</h3>
+                </div>
+                <div className="text-purple-400 mb-3">Web Development Intern</div>
+                <div className="text-gray-400 mb-4">May 2024 – July 2024</div>
+                <ul className="text-gray-300 space-y-2 text-sm sm:text-base">
+                  <li>• Built responsive UI components using HTML, CSS, and JavaScript, ensuring cross-browser compatibility.</li>
+                  <li>• Assisted in backend logic development for internal tools, utilizing Node.js for server-side processing.</li>
+                  <li>• Participated in daily stand-ups and code reviews, maintaining high-quality documentation for project modules.</li>
+                </ul>
+              </CardContent>
+            </Card>
+
             <Card className="bg-slate-800/50 border-purple-500/20" data-aos="fade-right">
               <CardContent className="p-8">
                 <div className="flex items-center mb-4">

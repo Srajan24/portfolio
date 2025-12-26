@@ -60,6 +60,11 @@ src/
 └── main.tsx          # Application entry point
 ```
 
+## Projects
+
+- **CGC Study Hub** — Collaborative learning platform for CGC Landran students with notes, discussion forums, study groups, and event scheduling. (Repo: https://github.com/srajan2026/cgc-study-hub)
+- **Doctors Appointment** — Appointment booking and management app for clinics with calendar integration, patient records, and email notifications. (Repo: https://github.com/srajan2026/doctors-appointment)
+
 ## Contact Form Configuration
 
 The contact form uses EmailJS for sending emails. To configure:
